@@ -1,0 +1,33 @@
+Image,Actual Disease,Predicted Disease
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Apple - Apple Scab\86054e9e-26b4-42b5-b192-58ddee7b0c34___FREC_Scab 3011_new30degFlipLR.JPG,Apple - Apple Scab,Bell Pepper - Healthy
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Apple - Cedar Apple Rust\7e32ce27-bc89-4fca-9f49-c50de91210d1___FREC_C.Rust 4425_newPixel25.JPG,Apple - Cedar Apple Rust,Tomato - Healthy
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Apple - Healthy\09994dfa-4aab-4ada-9ef2-431d050e1e38___RS_HL 5658.JPG,Apple - Healthy,Tomato - Late Blight
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Bell Pepper - Healthy\90e840e0-3b8c-4100-8340-ef0ed67e5972___JR_HL 8367.JPG,Bell Pepper - Healthy,Bell Pepper - Bacterial Spot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Corn (Maize) - Cercospora Leaf Spot\ae535bc2-e24f-437e-ba3c-661fb05c0173___RS_GLSp 4461.JPG,Corn (Maize) - Cercospora Leaf Spot,Corn (Maize) - Northern Leaf Blight
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Corn (Maize) - Cercospora Leaf Spot\c7900124-4885-46fa-95b8-f335fbcd48d7___RS_GLSp 4290 copy.jpg,Corn (Maize) - Cercospora Leaf Spot,Corn (Maize) - Northern Leaf Blight
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Corn (Maize) - Cercospora Leaf Spot\f421d03e-750a-4423-bf6f-c1ac48795f8d___RS_GLSp 4642.JPG,Corn (Maize) - Cercospora Leaf Spot,Corn (Maize) - Northern Leaf Blight
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Corn (Maize) - Northern Leaf Blight\acfc653f-44e2-41f6-85cd-3595a6fd7455___RS_NLB 3840_flipTB.JPG,Corn (Maize) - Northern Leaf Blight,Corn (Maize) - Cercospora Leaf Spot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Corn (Maize) - Northern Leaf Blight\c4eb96b2-1345-46d0-a796-161042da21df___RS_NLB 0824 copy_flipTB.jpg,Corn (Maize) - Northern Leaf Blight,Corn (Maize) - Healthy
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Grape - Esca (Black Measles)\78a4dcba-2aa4-4897-a652-362ece64a5cc___FAM_B.Msls 3805_flipLR.JPG,Grape - Esca (Black Measles),Grape - Black Rot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Grape - Esca (Black Measles)\de99b05b-3c54-41b1-b4bf-fc548de17675___FAM_B.Msls 3823.JPG,Grape - Esca (Black Measles),Grape - Black Rot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Peach - Bacterial Spot\b6022ba3-3133-4d0c-afb7-7aa255caa793___Rut._Bact.S 1064.JPG,Peach - Bacterial Spot,Apple - Cedar Apple Rust
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Bacterial Spot\35eba8e4-d6ea-437a-8945-91cbca22cd8b___UF.GRC_BS_Lab Leaf 0398.JPG,Tomato - Bacterial Spot,Tomato - Late Blight
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Bacterial Spot\7b364fcb-622e-40fd-92fe-aec01682497e___GCREC_Bact.Sp 6087.JPG,Tomato - Bacterial Spot,Tomato - Septoria Leaf Spot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Early Blight\43e84adf-0897-47dc-97a4-94ef0e83eef5___RS_Erly.B 6399_180deg.JPG,Tomato - Early Blight,Tomato - Septoria Leaf Spot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Early Blight\6043e8e3-0ab2-4b30-b125-e2a26123b487___RS_Erly.B 8307.JPG,Tomato - Early Blight,Tomato - Septoria Leaf Spot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Early Blight\73cf82cf-a099-4243-a7a6-b06c79eedb65___RS_Erly.B 7412_flipTB.JPG,Tomato - Early Blight,Tomato - Bacterial Spot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Early Blight\748ed7a9-9044-49d2-943d-8c82a1763c55___RS_Erly.B 8230_180deg.JPG,Tomato - Early Blight,Tomato - Septoria Leaf Spot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Late Blight\26a758e3-7804-4240-b1da-b6b6691355ca___RS_Late.B 4951.JPG,Tomato - Late Blight,Potato - Late Blight
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Late Blight\288f203e-7996-4290-afa7-f95c0c30506a___RS_Late.B 5562.JPG,Tomato - Late Blight,Tomato - Septoria Leaf Spot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Late Blight\81425428-d995-492c-80ba-c28564d8f317___RS_Late.B 6265.JPG,Tomato - Late Blight,Potato - Late Blight
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Late Blight\bba9c7cc-21d8-43b7-acb2-9c079f810f89___RS_Late.B 6798.JPG,Tomato - Late Blight,Potato - Late Blight
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Late Blight\d8856c76-c822-408c-9113-e1eadedb5cba___RS_Late.B 5491.JPG,Tomato - Late Blight,Potato - Late Blight
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Late Blight\e4be24d1-b3c1-4d03-b35a-56dddf1902fe___RS_Late.B 4855.JPG,Tomato - Late Blight,Potato - Late Blight
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Septoria Leaf Spot\0ebf0c98-aeb9-4630-afa0-0c9a2dc32995___Matt.S_CG 6233_180deg.JPG,Tomato - Septoria Leaf Spot,Tomato - Bacterial Spot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Septoria Leaf Spot\a7c4ec00-e9fb-4f44-af56-5bb6e7b73e3c___Matt.S_CG 0978.JPG,Tomato - Septoria Leaf Spot,Tomato - Yellow Leaf Curl Virus
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Septoria Leaf Spot\cbf33493-c9d7-486c-90c7-0e1117aec294___Matt.S_CG 7472.JPG,Tomato - Septoria Leaf Spot,Strawberry - Leaf Scorch
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Septoria Leaf Spot\cdf7e54e-1bc9-4107-a49c-77be805c52be___Matt.S_CG 7730.JPG,Tomato - Septoria Leaf Spot,Potato - Early Blight
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Septoria Leaf Spot\f99f3ec6-6c53-44bc-8a0b-70ff449c4fb5___JR_Sept.L.S 8549.JPG,Tomato - Septoria Leaf Spot,Bell Pepper - Bacterial Spot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Yellow Leaf Curl Virus\aa59ae39-6041-4e78-8c25-9c26f6bd585f___YLCV_GCREC 5498.JPG,Tomato - Yellow Leaf Curl Virus,Tomato - Bacterial Spot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Yellow Leaf Curl Virus\cf968b6f-7659-4e03-afa6-6fb3f57f47b0___UF.GRC_YLCV_Lab 08498.JPG,Tomato - Yellow Leaf Curl Virus,Tomato - Bacterial Spot
+A:\Crop-Disease-Detection\dataset\cleaned\Test\Tomato - Yellow Leaf Curl Virus\eec6cfb3-3856-4d30-a800-1dc0a1a11f13___UF.GRC_YLCV_Lab 08537.JPG,Tomato - Yellow Leaf Curl Virus,Tomato - Bacterial Spot
