@@ -3,7 +3,7 @@ import { apiClient, MODEL_KEY, USE_MOCK_API } from "./api";
 import { ApiError, DiseasePrediction, RawPredictionResponse } from "../types";
 import { toArray, generateId } from "../utils/formatUtils";
 import { getMimeTypeFromUri, getFileNameFromUri } from "../utils/imageUtils";
-import { findDiseaseByName } from "../data/diseases";
+import { findDiseaseByClassName, findDiseaseByName } from "../data/diseases";
 
 const MOCK_RESULT: RawPredictionResponse = {
   disease: "Early Blight",
@@ -18,8 +18,11 @@ const MOCK_RESULT: RawPredictionResponse = {
 function mapToPrediction(raw: RawPredictionResponse, imageUri: string, source: DiseasePrediction["source"]): DiseasePrediction {
   // The backend returns crop and disease separately ("Tomato" + "Early Blight"); the local
   // offline data uses the combined name ("Tomato Early Blight").
+  // Prefer the exact backend class (e.g. "Corn (Maize) - Common Rust"); fall back to name matching.
   const matched =
-    (raw.crop ? findDiseaseByName(`${raw.crop} ${raw.disease}`) : undefined) ?? findDiseaseByName(raw.disease);
+    (raw.class_name ? findDiseaseByClassName(raw.class_name) : undefined) ??
+    (raw.crop ? findDiseaseByName(`${raw.crop} ${raw.disease}`) : undefined) ??
+    findDiseaseByName(raw.disease);
   return {
     id: generateId("prediction"),
     disease: raw.disease,

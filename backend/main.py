@@ -22,6 +22,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from chat_service import router as chat_router
 
 import torch
 import torch.nn as nn
@@ -99,7 +100,8 @@ runtime: dict[str, Any] = {"device": "cpu", "default": None}
 TRANSFORM = transforms.Compose([
     transforms.Resize((224, 224)),
     transforms.ToTensor(),
-    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+    transforms.Normalize(mean=[0.485, 0.456, 0.406],
+                         std=[0.229, 0.224, 0.225]),
 ])
 
 
@@ -126,7 +128,8 @@ def build_network(arch: str, num_classes: int) -> nn.Module:
         net.fc = nn.Linear(net.fc.in_features, num_classes)
     elif arch == "mobilenet_v3_large":
         net = models.mobilenet_v3_large(weights=None)
-        net.classifier[-1] = nn.Linear(net.classifier[-1].in_features, num_classes)
+        net.classifier[-1] = nn.Linear(
+            net.classifier[-1].in_features, num_classes)
     else:  # pragma: no cover
         raise ValueError(f"Unsupported architecture: {arch}")
     return net
@@ -158,13 +161,16 @@ def resolve_class_names(checkpoint: Any, num_classes: int) -> list[str]:
             names = list(checkpoint["class_names"])
         elif isinstance(checkpoint.get("class_to_idx"), dict):
             mapping = checkpoint["class_to_idx"]
-            names = [name for name, _ in sorted(mapping.items(), key=lambda kv: kv[1])]
+            names = [name for name, _ in sorted(
+                mapping.items(), key=lambda kv: kv[1])]
     if names is None and CLASS_NAMES_FILE.exists():
         names = json.loads(CLASS_NAMES_FILE.read_text(encoding="utf-8"))
     if names is None:
-        raise ValueError("No class names in the checkpoint and class_names.json is missing.")
+        raise ValueError(
+            "No class names in the checkpoint and class_names.json is missing.")
     if len(names) != num_classes:
-        raise ValueError(f"Model outputs {num_classes} classes but {len(names)} class names were found.")
+        raise ValueError(
+            f"Model outputs {num_classes} classes but {len(names)} class names were found.")
     return names
 
 
@@ -174,7 +180,8 @@ def load_checkpoint_file(path: Path, device: str) -> Any:
     except Exception:
         # Training checkpoints written by the notebooks can hold plain Python objects.
         # They are your own files, so falling back to the full unpickler is fine.
-        log.warning("%s: weights_only load failed, retrying with weights_only=False", path.name)
+        log.warning(
+            "%s: weights_only load failed, retrying with weights_only=False", path.name)
         return torch.load(path, map_location=device, weights_only=False)
 
 
@@ -185,7 +192,8 @@ def load_one(spec: ModelSpec, path: Path, device: str) -> LoadedModel:
         checkpoint.get("num_classes") if isinstance(checkpoint, dict) else None
     ) or head_size(spec.arch, state)
     if not num_classes:
-        raise ValueError("Could not determine the number of classes from the checkpoint.")
+        raise ValueError(
+            "Could not determine the number of classes from the checkpoint.")
     class_names = resolve_class_names(checkpoint, int(num_classes))
 
     net = build_network(spec.arch, int(num_classes))
@@ -196,7 +204,8 @@ def load_one(spec: ModelSpec, path: Path, device: str) -> LoadedModel:
 
 
 def load_models() -> None:
-    device = os.getenv("PHYTODETECT_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
+    device = os.getenv("PHYTODETECT_DEVICE") or (
+        "cuda" if torch.cuda.is_available() else "cpu")
     runtime["device"] = device
     registry.clear()
 
@@ -228,8 +237,10 @@ def load_models() -> None:
         runtime["default"] = wanted
     else:
         if os.getenv("DEFAULT_MODEL"):
-            log.warning("DEFAULT_MODEL=%s is not available, falling back", os.getenv("DEFAULT_MODEL"))
-        runtime["default"] = next(k for k in DEFAULT_PREFERENCE if k in registry)
+            log.warning(
+                "DEFAULT_MODEL=%s is not available, falling back", os.getenv("DEFAULT_MODEL"))
+        runtime["default"] = next(
+            k for k in DEFAULT_PREFERENCE if k in registry)
     log.info("Default model: %s", registry[runtime["default"]].spec.label)
 
 
@@ -290,7 +301,8 @@ class ModelInfo(BaseModel):
 
 class HealthResponse(BaseModel):
     status: str
-    model: str                      # label of the default model (kept for older clients)
+    # label of the default model (kept for older clients)
+    model: str
     default_model: str
     num_classes: int
     device: str
@@ -337,6 +349,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(chat_router)
 
 
 def model_infos() -> list[ModelInfo]:
@@ -390,12 +404,14 @@ def run_inference(loaded: LoadedModel, image: Image.Image) -> tuple[list[float],
 @app.post("/predict", response_model=PredictResponse)
 async def predict(
     file: UploadFile = File(...),
-    model: str | None = Query(default=None, description="resnet50 or mobilenetv3 (default: server default)"),
+    model: str | None = Query(
+        default=None, description="resnet50 or mobilenetv3 (default: server default)"),
 ):
     loaded = get_model(model)
 
     if file.content_type and not file.content_type.startswith("image/"):
-        raise HTTPException(status_code=422, detail="Uploaded file must be an image (JPEG/PNG/WEBP).")
+        raise HTTPException(
+            status_code=422, detail="Uploaded file must be an image (JPEG/PNG/WEBP).")
 
     raw = await file.read()
     if not raw:
@@ -405,9 +421,11 @@ async def predict(
                             detail=f"Image too large (max {MAX_UPLOAD_BYTES // (1024 * 1024)} MB).")
 
     try:
-        image = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+        image = ImageOps.exif_transpose(
+            Image.open(io.BytesIO(raw))).convert("RGB")
     except (UnidentifiedImageError, OSError):
-        raise HTTPException(status_code=422, detail="Cannot decode image. Send a valid JPEG, PNG or WEBP.")
+        raise HTTPException(
+            status_code=422, detail="Cannot decode image. Send a valid JPEG, PNG or WEBP.")
 
     started = time.perf_counter()
     values, indices = await run_in_threadpool(run_inference, loaded, image)

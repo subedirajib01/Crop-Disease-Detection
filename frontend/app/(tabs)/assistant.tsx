@@ -15,7 +15,7 @@ import { ScreenHeader, SectionCard } from "../../src/components";
 import { useTranslation } from "../../src/i18n";
 import { ChatMessage } from "../../src/types";
 import { generateId } from "../../src/utils/formatUtils";
-import { getAssistantResponse } from "../../src/data/assistantResponses";
+import { askAssistant } from "../../src/services/chatService";
 import { getCrops } from "../../src/data/crops";
 
 export default function AssistantScreen() {
@@ -30,6 +30,7 @@ export default function AssistantScreen() {
     },
   ]);
   const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
   const listRef = useRef<FlatList>(null);
 
   useEffect(() => {
@@ -39,11 +40,11 @@ export default function AssistantScreen() {
       }, 100);
       return () => clearTimeout(timer);
     }
-  }, [messages]);
+  }, [messages, loading]);
 
-  const sendMessage = (text: string) => {
+  const sendMessage = async (text: string) => {
     const trimmed = text.trim();
-    if (!trimmed) return;
+    if (!trimmed || loading) return;
 
     const userMessage: ChatMessage = {
       id: generateId("msg"),
@@ -52,15 +53,21 @@ export default function AssistantScreen() {
       createdAt: new Date().toISOString(),
     };
 
+    const history = messages;
+    setMessages((prev) => [...prev, userMessage]);
+    setInput("");
+    setLoading(true);
+
+    const reply = await askAssistant(history, trimmed, language);
+
     const assistantMessage: ChatMessage = {
       id: generateId("msg"),
       role: "assistant",
-      text: getAssistantResponse(trimmed, language),
+      text: reply,
       createdAt: new Date().toISOString(),
     };
-
-    setMessages((prev) => [...prev, userMessage, assistantMessage]);
-    setInput("");
+    setMessages((prev) => [...prev, assistantMessage]);
+    setLoading(false);
   };
 
   const sampleQuestions = [t.sampleQuestion1, t.sampleQuestion2, t.sampleQuestion3];
@@ -89,6 +96,13 @@ export default function AssistantScreen() {
               <SectionCard title={t.cropCareSection} items={cropCareTips} />
               <Text style={styles.chatSectionTitle}>{t.askAssistant}</Text>
             </View>
+          }
+          ListFooterComponent={
+            loading ? (
+              <View style={[styles.bubble, styles.assistantBubble]}>
+                <Text style={styles.assistantText}>…</Text>
+              </View>
+            ) : null
           }
           renderItem={({ item }) => (
             <View
@@ -133,7 +147,8 @@ export default function AssistantScreen() {
           />
           <Pressable
             onPress={() => sendMessage(input)}
-            style={styles.sendButton}
+            disabled={loading}
+            style={[styles.sendButton, loading && styles.sendButtonDisabled]}
             accessibilityRole="button"
             accessibilityLabel={t.send}
           >
@@ -194,5 +209,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  sendButtonDisabled: { opacity: 0.5 },
   sendButtonText: { ...typography.button, color: colors.white },
 });

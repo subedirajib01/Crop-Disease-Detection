@@ -77,6 +77,101 @@ const cropsEn: CropInformation[] = [
       "Thin fruit for better quality",
     ],
   },
+  {
+    id: "bell-pepper",
+    name: "Bell Pepper",
+    overview:
+      "A warm-season vegetable that grows best in full sun and well-drained soil; sensitive to bacterial leaf diseases in warm, wet weather.",
+    watering: "Water regularly at the base, keeping soil evenly moist; avoid wetting leaves and waterlogging.",
+    fertilizer: "Use balanced fertilizer, with extra potassium and calcium once fruits begin to set.",
+    commonDiseaseRisks: ["Bacterial Spot"],
+    prevention: [
+      "Use certified disease-free seed or transplants",
+      "Rotate crops and avoid planting after tomato or pepper",
+      "Avoid working among wet plants",
+    ],
+    generalCare: [
+      "Stake or cage plants to support the fruit",
+      "Mulch to keep soil moisture even",
+      "Inspect leaves weekly",
+    ],
+  },
+  {
+    id: "grape",
+    name: "Grape",
+    overview:
+      "A perennial climbing vine grown for fruit that needs good sunlight and airflow; prone to fungal diseases in humid weather.",
+    watering: "Water deeply but not too often once established, keeping water off leaves and bunches.",
+    fertilizer: "Apply balanced fertilizer based on soil needs; avoid excess nitrogen that causes dense, disease-prone growth.",
+    commonDiseaseRisks: ["Black Rot", "Esca (Black Measles)", "Leaf Blight"],
+    prevention: [
+      "Prune and train vines for good airflow",
+      "Remove mummified berries and fallen leaves",
+      "Avoid overhead irrigation",
+    ],
+    generalCare: [
+      "Prune every year during the dormant season",
+      "Support vines on a trellis",
+      "Monitor leaves and bunches closely in wet weather",
+    ],
+  },
+  {
+    id: "cherry",
+    name: "Cherry",
+    overview:
+      "A temperate fruit tree that prefers cool winters and well-drained soil; can suffer from fungal leaf and fruit diseases in humid weather.",
+    watering: "Water young trees regularly; mature trees need deep watering in dry spells, without waterlogging.",
+    fertilizer: "Use balanced fertilizer in early spring based on soil needs; avoid excess nitrogen.",
+    commonDiseaseRisks: ["Powdery Mildew"],
+    prevention: [
+      "Prune for an open canopy and good airflow",
+      "Remove infected shoots and fallen leaves",
+      "Avoid overhead irrigation",
+    ],
+    generalCare: [
+      "Prune during the dormant season",
+      "Thin crowded branches",
+      "Monitor leaves in warm, humid weather",
+    ],
+  },
+  {
+    id: "peach",
+    name: "Peach",
+    overview:
+      "A warm-temperate fruit tree that needs full sun and well-drained soil; sensitive to bacterial and fungal diseases in wet spring weather.",
+    watering: "Water deeply and regularly during fruit development, keeping soil moist but not waterlogged.",
+    fertilizer: "Apply balanced fertilizer based on soil needs; excess nitrogen promotes soft growth that is prone to disease.",
+    commonDiseaseRisks: ["Bacterial Spot"],
+    prevention: [
+      "Plant tolerant varieties where available",
+      "Prune out infected twigs and keep the canopy open",
+      "Avoid overhead irrigation",
+    ],
+    generalCare: [
+      "Prune every year for light and airflow",
+      "Thin fruit for better size and quality",
+      "Monitor trees during wet spring weather",
+    ],
+  },
+  {
+    id: "strawberry",
+    name: "Strawberry",
+    overview:
+      "A low-growing perennial fruit crop that likes full sun and well-drained soil; leaf diseases spread quickly in warm, humid, wet conditions.",
+    watering: "Water at the base regularly, keeping soil moist but not waterlogged; drip irrigation works well.",
+    fertilizer: "Use balanced fertilizer based on soil needs; avoid excess nitrogen that promotes soft, leafy growth.",
+    commonDiseaseRisks: ["Leaf Scorch"],
+    prevention: [
+      "Plant certified disease-free plants",
+      "Remove old and infected leaves",
+      "Space plants for good airflow",
+    ],
+    generalCare: [
+      "Mulch with straw to keep fruit clean and dry",
+      "Renovate beds after harvest",
+      "Inspect leaves weekly",
+    ],
+  },
 ];
 
 const cropsNe: CropInformation[] = [
@@ -154,6 +249,101 @@ const cropsNe: CropInformation[] = [
       "सुषुप्त सिजनमा काटछाँट गर्नुहोस्",
       "आर्द्र वसन्त मौसममा निगरानी गर्नुहोस्",
       "राम्रो गुणस्तरको लागि फल पातलो पार्नुहोस्",
+    ],
+  },
+  {
+    id: "bell-pepper",
+    name: "भेडे खुर्सानी",
+    overview:
+      "पूर्ण घाम र राम्रो निकास भएको माटोमा राम्रो हुने न्यानो मौसमको तरकारी बाली; न्यानो र भिजेको मौसममा ब्याक्टेरियाजन्य पात रोगप्रति संवेदनशील।",
+    watering: "जरामा नियमित पानी दिनुहोस्, माटो समान रूपमा ओसिलो राख्नुहोस्; पात भिजाउन र पानी जम्न नदिनुहोस्।",
+    fertilizer: "सन्तुलित मल प्रयोग गर्नुहोस्, फल लाग्न थालेपछि थप पोटासियम र क्याल्सियम दिनुहोस्।",
+    commonDiseaseRisks: ["ब्याक्टेरियल स्पट"],
+    prevention: [
+      "प्रमाणित रोगमुक्त बीउ वा विरुवा प्रयोग गर्नुहोस्",
+      "बाली फेरबदल गर्नुहोस् र टमाटर वा खुर्सानीपछि फेरि नरोप्नुहोस्",
+      "भिजेका बोटबीच काम गर्नबाट जोगिनुहोस्",
+    ],
+    generalCare: [
+      "फलको भारको लागि बोटलाई सहारा दिनुहोस्",
+      "माटोको चिस्यान समान राख्न मल्च प्रयोग गर्नुहोस्",
+      "साप्ताहिक रूपमा पातहरू निरीक्षण गर्नुहोस्",
+    ],
+  },
+  {
+    id: "grape",
+    name: "अंगुर",
+    overview:
+      "फलका लागि खेती गरिने बहुवर्षीय लहरा बाली, जसलाई राम्रो घाम र हावा आवतजावत चाहिन्छ; आर्द्र मौसममा फफूंदीजन्य रोगप्रति संवेदनशील।",
+    watering: "जरा जमेपछि गहिरो तर कम पटक पानी दिनुहोस्, पात र घारामा पानी नपरोस् भन्ने ध्यान दिनुहोस्।",
+    fertilizer: "माटो परीक्षण अनुसार सन्तुलित मल दिनुहोस्; घना र रोगप्रति संवेदनशील वृद्धि गराउने अत्यधिक नाइट्रोजनबाट जोगिनुहोस्।",
+    commonDiseaseRisks: ["ब्ल्याक रट", "एस्का (ब्ल्याक मिजल्स)", "लिफ ब्लाइट"],
+    prevention: [
+      "राम्रो हावा आवतजावतको लागि लहरालाई काटछाँट र व्यवस्थित गर्नुहोस्",
+      "सुकेका दाना र झरेका पातहरू हटाउनुहोस्",
+      "माथिबाट सिंचाइ नगर्नुहोस्",
+    ],
+    generalCare: [
+      "सुषुप्त सिजनमा हरेक वर्ष काटछाँट गर्नुहोस्",
+      "लहरालाई जालीमा सहारा दिनुहोस्",
+      "भिजेको मौसममा पात र घारा नजिकबाट निगरानी गर्नुहोस्",
+    ],
+  },
+  {
+    id: "cherry",
+    name: "चेरी",
+    overview:
+      "चिसो जाडो र राम्रो निकास भएको माटो मन पराउने समशीतोष्ण फलफूलको रूख; आर्द्र मौसममा फफूंदीजन्य पात र फलका रोगबाट प्रभावित हुन सक्छ।",
+    watering: "साना रूखमा नियमित पानी दिनुहोस्; ठूला रूखलाई सुक्खा समयमा गहिरो सिंचाइ दिनुहोस् र पानी जम्न नदिनुहोस्।",
+    fertilizer: "वसन्तको सुरुमा माटो परीक्षण अनुसार सन्तुलित मल दिनुहोस्; अत्यधिक नाइट्रोजनबाट जोगिनुहोस्।",
+    commonDiseaseRisks: ["पाउडरी मिल्ड्यु"],
+    prevention: [
+      "खुला छहारी र हावा आवतजावतको लागि काटछाँट गर्नुहोस्",
+      "संक्रमित हाँगा र झरेका पातहरू हटाउनुहोस्",
+      "माथिबाट सिंचाइ नगर्नुहोस्",
+    ],
+    generalCare: [
+      "सुषुप्त सिजनमा काटछाँट गर्नुहोस्",
+      "भीडभाड भएका हाँगाहरू पातलो पार्नुहोस्",
+      "न्यानो र आर्द्र मौसममा पातहरू निगरानी गर्नुहोस्",
+    ],
+  },
+  {
+    id: "peach",
+    name: "आरु",
+    overview:
+      "पूर्ण घाम र राम्रो निकास भएको माटो चाहिने समशीतोष्ण फलफूलको रूख; वसन्तको भिजेको मौसममा ब्याक्टेरिया र फफूंदीजन्य रोगप्रति संवेदनशील।",
+    watering: "फल बन्ने बेला नियमित गहिरो सिंचाइ दिनुहोस्, माटो ओसिलो राख्नुहोस् तर पानी जम्न नदिनुहोस्।",
+    fertilizer: "माटो परीक्षण अनुसार सन्तुलित मल दिनुहोस्; अत्यधिक नाइट्रोजनले रोगप्रति संवेदनशील नरम वृद्धि गराउँछ।",
+    commonDiseaseRisks: ["ब्याक्टेरियल स्पट"],
+    prevention: [
+      "उपलब्ध भए सहनशील जात लगाउनुहोस्",
+      "संक्रमित हाँगा काटी छहारी खुला राख्नुहोस्",
+      "माथिबाट सिंचाइ नगर्नुहोस्",
+    ],
+    generalCare: [
+      "प्रकाश र हावा आवतजावतको लागि हरेक वर्ष काटछाँट गर्नुहोस्",
+      "राम्रो आकार र गुणस्तरको लागि फल पातलो पार्नुहोस्",
+      "भिजेको वसन्त मौसममा रूखहरू निगरानी गर्नुहोस्",
+    ],
+  },
+  {
+    id: "strawberry",
+    name: "स्ट्रबेरी",
+    overview:
+      "पूर्ण घाम र राम्रो निकास भएको माटो मन पराउने होचो बहुवर्षीय फलफूल बाली; न्यानो र आर्द्र मौसममा पात रोगहरू छिट्टै फैलिन्छन्।",
+    watering: "जरामा नियमित पानी दिनुहोस्, माटो ओसिलो राख्नुहोस् तर पानी जम्न नदिनुहोस्; थोपा सिंचाइ उत्तम हुन्छ।",
+    fertilizer: "माटो परीक्षण अनुसार सन्तुलित मल दिनुहोस्; नरम, पातदार वृद्धि गराउने अत्यधिक नाइट्रोजनबाट जोगिनुहोस्।",
+    commonDiseaseRisks: ["लिफ स्कर्च"],
+    prevention: [
+      "प्रमाणित रोगमुक्त बिरुवा लगाउनुहोस्",
+      "पुराना र संक्रमित पातहरू हटाउनुहोस्",
+      "राम्रो हावा आवतजावतको लागि बिरुवाबीच दूरी राख्नुहोस्",
+    ],
+    generalCare: [
+      "फल सफा र सुक्खा राख्न परालको मल्च प्रयोग गर्नुहोस्",
+      "कटनीपछि बेडको नवीकरण गर्नुहोस्",
+      "साप्ताहिक रूपमा पातहरू निरीक्षण गर्नुहोस्",
     ],
   },
 ];
