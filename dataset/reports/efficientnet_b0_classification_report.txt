@@ -1,0 +1,35 @@
+                                     precision    recall  f1-score   support
+
+                 Apple - Apple Scab       1.00      0.94      0.97        51
+                  Apple - Black Rot       0.98      1.00      0.99        50
+           Apple - Cedar Apple Rust       1.00      1.00      1.00        44
+                    Apple - Healthy       0.98      0.98      0.98        51
+       Bell Pepper - Bacterial Spot       0.96      1.00      0.98        48
+              Bell Pepper - Healthy       1.00      0.98      0.99        50
+                   Cherry - Healthy       1.00      1.00      1.00        46
+            Cherry - Powdery Mildew       1.00      1.00      1.00        43
+Corn (Maize) - Cercospora Leaf Spot       0.97      0.85      0.91        41
+         Corn (Maize) - Common Rust       1.00      1.00      1.00        48
+             Corn (Maize) - Healthy       1.00      1.00      1.00        47
+Corn (Maize) - Northern Leaf Blight       0.89      0.98      0.93        48
+                  Grape - Black Rot       0.94      0.98      0.96        48
+       Grape - Esca (Black Measles)       0.98      0.98      0.98        48
+                    Grape - Healthy       1.00      1.00      1.00        43
+                Grape - Leaf Blight       1.00      0.95      0.98        43
+             Peach - Bacterial Spot       1.00      1.00      1.00        46
+                    Peach - Healthy       1.00      1.00      1.00        44
+              Potato - Early Blight       0.96      1.00      0.98        49
+                   Potato - Healthy       0.98      1.00      0.99        46
+               Potato - Late Blight       0.96      1.00      0.98        49
+               Strawberry - Healthy       1.00      1.00      1.00        46
+           Strawberry - Leaf Scorch       1.00      1.00      1.00        45
+            Tomato - Bacterial Spot       0.98      0.95      0.96        43
+              Tomato - Early Blight       0.89      0.98      0.93        48
+                   Tomato - Healthy       1.00      1.00      1.00        48
+               Tomato - Late Blight       0.98      0.85      0.91        47
+        Tomato - Septoria Leaf Spot       0.98      0.95      0.97        44
+    Tomato - Yellow Leaf Curl Virus       1.00      0.98      0.99        49
+
+                           accuracy                           0.98      1353
+                          macro avg       0.98      0.98      0.98      1353
+                       weighted avg       0.98      0.98      0.98      1353
